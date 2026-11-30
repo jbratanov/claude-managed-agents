@@ -168,7 +168,7 @@ def run_analysis(client: Anthropic, session) -> None:
 
 def download_workbook(client: Anthropic, session) -> None:
     """Download the produced xlsx from the session to the local outputs/ folder."""
-    sys.path.insert(0, str(Path(__file__).parent.parent / "shared"))
+    sys.path.insert(0, str(Path(__file__).parent / "shared"))
     from session_files import wait_for_session_file  # noqa: PLC0415
 
     out_dir = Path(__file__).parent / "outputs"
@@ -188,7 +188,7 @@ def download_workbook(client: Anthropic, session) -> None:
 
 def print_cost(client: Anthropic, session) -> None:
     """Print a list-price cost estimate for the session."""
-    sys.path.insert(0, str(Path(__file__).parent.parent / "shared"))
+    sys.path.insert(0, str(Path(__file__).parent / "shared"))
     from cost_meter import print_sessions_cost  # noqa: PLC0415
 
     print_sessions_cost(client, [session.id], MODEL, betas=BETAS)
